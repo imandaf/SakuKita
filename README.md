@@ -1,80 +1,121 @@
-# SakuKita
+# SakuKita – Pengelola Anggaran & Transaksi
 
-SakuKita adalah aplikasi pengelola anggaran bulanan yang berjalan sepenuhnya di browser. Aplikasi ini membantu mencatat pendapatan dan pengeluaran, mengatur rencana anggaran per kategori, serta melihat ringkasan saldo dan tabungan secara real-time.
+**SakuKita** adalah aplikasi web sederhana untuk membantu pengguna mengelola keuangan pribadi, mencatat transaksi pemasukan dan pengeluaran, mengatur anggaran, serta memantau perkembangan tabungan dalam satu dashboard.
 
-## Fitur
+Aplikasi ini menyediakan ringkasan kondisi keuangan, pengelolaan kategori transaksi, perencanaan anggaran, dan fitur ekspor serta impor data.
 
-- Ringkasan saldo awal, saldo akhir, tabungan bulan ini, dan persentase peningkatan tabungan
-- Perbandingan rencana anggaran dengan realisasi transaksi
-- Rincian pendapatan dan pengeluaran berdasarkan kategori
-- Buku transaksi dengan filter jenis dan kategori
-- Tambah, ubah, dan hapus transaksi
-- Tambah, ubah rencana, dan hapus kategori
-- Tampilan responsif untuk desktop dan mobile
-- Penyimpanan otomatis di browser menggunakan `localStorage`
-- Fitur reset untuk mengembalikan data ke kondisi awal
+## 🚀 Live Demo
 
-## Cara Kerja
+**[Buka SakuKita – Live Demo](https://imandaf.github.io/SakuKita/)**
 
-Aplikasi menghitung ringkasan dengan rumus berikut:
+## ✨ Fitur Utama
 
-- **Tabungan bulan ini** = total pendapatan aktual - total pengeluaran aktual
-- **Saldo akhir** = saldo awal + tabungan bulan ini
-- **Peningkatan tabungan** = tabungan bulan ini / saldo awal x 100%
+### 1. Dashboard Keuangan
+- Menampilkan ringkasan saldo awal dan saldo akhir.
+- Menampilkan total tabungan bulan ini.
+- Menghitung peningkatan tabungan.
+- Memantau total pendapatan dan pengeluaran.
+- Menampilkan penggunaan anggaran.
+- Menampilkan pencapaian target pendapatan.
+- Menampilkan rincian pengeluaran berdasarkan kategori.
+- Menampilkan rincian pendapatan berdasarkan kategori.
+- Menampilkan transaksi terkini.
 
-## Menjalankan Proyek
+### 2. Manajemen Transaksi
+- Menambahkan transaksi baru.
+- Mendukung dua jenis transaksi:
+  - Pendapatan (Income).
+  - Pengeluaran (Expense).
+- Menentukan tanggal dan waktu transaksi.
+- Menentukan nominal transaksi dalam Rupiah.
+- Menambahkan deskripsi transaksi.
+- Mengelompokkan transaksi berdasarkan kategori.
+- Memfilter transaksi berdasarkan jenis dan kategori.
+- Melihat daftar transaksi yang telah dicatat.
 
-Karena proyek ini berupa HTML statis, tidak memerlukan instalasi dependensi atau proses build.
+### 3. Manajemen Kategori & Anggaran
+- Menambahkan kategori pengeluaran.
+- Menambahkan kategori pendapatan.
+- Menentukan anggaran awal untuk kategori.
+- Mengatur rencana anggaran.
+- Membandingkan rencana anggaran dengan realisasi aktual.
+- Memantau selisih antara anggaran dan penggunaan aktual.
 
-### Langsung melalui browser
+### 4. Export & Import Data
+Mendukung pencadangan dan pemulihan data melalui:
 
-Buka file `index.html` pada browser.
+| Fitur | Format |
+|---|---|
+| Export Data | Excel (.xlsx) |
+| Export Data | JSON (.json) |
+| Import / Restore | Excel (.xlsx) |
+| Import / Restore | JSON (.json) |
 
-### Melalui server lokal
+### 5. Pengelolaan Saldo
+- Mengatur saldo awal.
+- Memantau saldo akhir.
+- Melihat perubahan saldo berdasarkan pendapatan dan pengeluaran.
 
-```bash
-python3 -m http.server 8000
-```
+## 🖥️ Tampilan Aplikasi
 
-Kemudian buka `http://localhost:8000`.
+Aplikasi memiliki beberapa bagian utama:
 
-Sebagai alternatif, buka folder proyek menggunakan Live Server atau ekstensi server lokal lainnya.
+| Menu | Fungsi |
+|---|---|
+| Ringkasan | Dashboard dan statistik keuangan |
+| Transaksi | Mengelola pemasukan dan pengeluaran |
+| Kategori & Rencana | Mengelola kategori dan anggaran |
+| Export Data | Mencadangkan data ke Excel atau JSON |
+| Import / Restore | Memulihkan data dari file |
 
-## Penyimpanan Data
+## 🛠️ Teknologi
 
-Data disimpan pada browser melalui `localStorage` dengan key:
+Project ini disediakan dalam bentuk aplikasi web berbasis HTML.
 
-```text
-sakukita_budget_state
-```
+Teknologi dan library tambahan yang digunakan dapat dilihat pada source code project.
 
-Data tetap tersimpan setelah halaman dimuat ulang pada browser dan origin yang sama. Menghapus data situs/browser atau menggunakan tombol reset pada aplikasi akan menghapus atau mengembalikan data SakuKita.
+## 📦 Instalasi dan Menjalankan Project
 
-## Teknologi
+### Persyaratan
+- Web browser modern seperti Google Chrome, Firefox, atau Microsoft Edge.
+- File source code project.
 
-- HTML5
-- Tailwind CSS melalui CDN
-- JavaScript tanpa framework
-- Google Fonts
-- Browser `localStorage`
+### Menjalankan secara lokal
 
-## Struktur Data
+1. Clone repository:
 
-Aplikasi menyimpan:
+   ```bash
+   git clone https://github.com/imandaf/SakuKita.git
+   ```
 
-- Saldo awal
-- Daftar kategori pengeluaran beserta rencana anggaran
-- Daftar kategori pendapatan beserta target
-- Daftar transaksi yang berisi tanggal, jumlah, deskripsi, kategori, dan jenis
-- Filter transaksi yang aktif
+2. Masuk ke direktori project:
 
-## Struktur Proyek
+   ```bash
+   cd SakuKita
+   ```
+
+3. Buka file `index.html` menggunakan browser.
+
+   Alternatifnya, gunakan extension Live Server pada Visual Studio Code.
+
+## 📂 Struktur Project
 
 ```text
 SakuKita/
-└── index.html
+├── index.html
+└── README.md
 ```
 
-## Demo
 
-Jika repositori ini diaktifkan GitHub Pages, aplikasi dapat diakses melalui URL Pages repositori pada branch `main`.
+## 🎯 Tujuan Project
+
+SakuKita dibuat untuk membantu pengguna:
+- Mengelola keuangan pribadi dengan lebih terstruktur.
+- Memahami arus kas masuk dan keluar.
+- Mengontrol pengeluaran berdasarkan anggaran.
+- Menentukan target pendapatan dan tabungan.
+- Menyimpan serta mencadangkan data keuangan secara mandiri.
+
+---
+
+**SakuKita – Kelola Keuangan, Rencanakan Masa Depan.**
